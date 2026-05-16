@@ -20,6 +20,8 @@ export BUN_INSTALL="$HOME/.bun"
 if [[ "$_OS" == "macos" ]]; then
   export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
   export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home"
+  export MCP_CLI_BIN="$HOME/.mcp-cli/bin"
+  export SLEDGE_BIN="$HOME/.sledge/bin"
 else
   export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/home/linuxbrew/.linuxbrew}"
   [[ -d "/usr/lib/jvm/java-21-openjdk-amd64" ]] && export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
@@ -39,6 +41,18 @@ path=(
   $HOME/.rvm/bin
   $HOME/.cargo/bin
 )
+
+# macOS-only paths (tools that don't exist on Linux)
+if [[ "$_OS" == "macos" ]]; then
+  path=(
+    ${MCP_CLI_BIN:+$MCP_CLI_BIN}
+    ${SLEDGE_BIN:+$SLEDGE_BIN}
+    $HOME/.codeium/windsurf/bin
+    $HOME/.rd/bin
+    $HOME/.lmstudio/bin
+    $path
+  )
+fi
 
 # ── Homebrew env ───────────────────────────────────────────────────
 if [[ -d "$HOMEBREW_PREFIX" ]]; then
