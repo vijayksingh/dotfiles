@@ -1,0 +1,16 @@
+[user]
+	email = vijayksingh@users.noreply.github.com
+	name = vijayksingh
+[core]
+	excludesfile = ~/.gitignore_global
+	pager = delta
+[help]
+	autocorrect = 10
+[interactive]
+	diffFilter = delta --color-only
+[credential]
+	helper = cache
+[alias]
+	branch = branch --sort=-committerdate
+[branch]
+	sort = -committerdate
